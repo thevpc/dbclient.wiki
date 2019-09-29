@@ -1,0 +1,267 @@
+<html>
+<HEAD>	
+    <title>DBClient, yet another Jdbc client tool</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+        <STYLE type="text/css">
+            <!--
+            PRE              		{margin-left:1em;padding-left:1em;overflow:auto;background:#FAFAD2;border:solid 1px;}
+            LI              		{font: 11px Verdana ; color : #000000; text-decoration: none; align: justify}
+            B               		{font: 11px Verdana; font-weight: bold}
+            A				{font: 11px Verdana; color: #485E9E; text-decoration: none}
+            A:hover			{font: 11px Verdana; color: #485E9E; text-decoration: underline}
+            body            		{font: 11px Verdana; SCROLLBAR-FACE-COLOR: #8EA6D6;SCROLLBAR-HIGHLIGHT-COLOR: #CCD9F1;SCROLLBAR-SHADOW-COLOR: #CCD9F1;SCROLLBAR-ARROW-COLOR: #FFFFFF;SCROLLBAR-TRACK-COLOR: #EFF2FB;SCROLLBAR-DARKSHADOW-COLOR: #FFFFFF;MARGIN-TOP:0; SCROLLBAR-3DLIGHT-COLOR: #FFFFFF;}
+            table			{border-color: #A5B5D6; background-color: #A5B5D6 ; border : 0; cellpadding: O;  cellspacing : 1;}
+            td            		{background-color : #eff2fb; font: 11px Verdana; SCROLLBAR-FACE-COLOR: #8EA6D6;SCROLLBAR-HIGHLIGHT-COLOR: #CCD9F1;SCROLLBAR-SHADOW-COLOR: #CCD9F1;SCROLLBAR-ARROW-COLOR: #FFFFFF;SCROLLBAR-TRACK-COLOR: #EFF2FB;SCROLLBAR-DARKSHADOW-COLOR: #FFFFFF; SCROLLBAR-3DLIGHT-COLOR: #FFFFFF;}
+            th            		{font: 11px Verdana; font-weight: bold; background-color: #AFBBEF; SCROLLBAR-FACE-COLOR: #8EA6D6;SCROLLBAR-HIGHLIGHT-COLOR: #CCD9F1;SCROLLBAR-SHADOW-COLOR: #CCD9F1;SCROLLBAR-3DLIGHT-COLOR: #FFFFFF;SCROLLBAR-ARROW-COLOR: #FFFFFF;SCROLLBAR-TRACK-COLOR: #EFF2FB;SCROLLBAR-DARKSHADOW-COLOR: #FFFFFF;}
+            
+            -->
+        </STYLE>
+	</HEAD>
+<body>
+    <script src="https://ssl.google-analytics.com/urchin.js" type="text/javascript"></script>
+    <script type="text/javascript">
+    _uacct = "UA-4457783-1";
+    urchinTracker();
+    </script>
+<h1 id=prg0>DBClient Plugin Architecture</h1>
+updated (2008-05-31)
+<ol>
+    <li><a href="#prg1">Introduction</a></li>
+    <li><a href="#prg2">Plugin Jar Archive Structure</a></li>
+    <li><a href="#prg4">Implementation Notes</a></li>
+    <li><a href="#prg4_2">Some Important classes</a></li>
+    <li><a href="../../index.html">DBClient Main Menu</a></li>
+</ol>
+
+<h3 id=prg1>Introduction</h3>
+
+<p>
+    Actually, the best way to write your own plugin is to explore the provided
+    sources of the already developed plugins.
+    <br>
+    Mainly, it is as simple as to write a class that implements the DBCPlugin interface.
+    <br>
+    The full API classes to be used are stored in the org.voc.dbclient.api package.
+    <br>
+    Yet a simple tutorial to create a <code>Hello World Plugin</code> is <a href="#prg5">right here</a>.
+</p>
+<a href="#prg0">back</a>
+
+<h3 id=prg2>Plugin Jar Archive Structure</h3>
+
+<p>
+    Any dbclient plugin is a single jar file that should be placed in the <code>$DBCLIENT$/plugins</code> folder.<BR>
+    On DBClient startup, it will be located and loaded automatically.
+    This jar must contain:
+    <ul>
+        <li>The Plugin Description File <code>META-INF/plugins.xml</code> <B>(MANDATORY)</B></li>
+        <li>A Locales Description File for I18N <code>META-INF/locales.xml</code> <I>(OPTIONAL)</I></li>
+        <li>A ArtSets Description File <code>META-INF/locales.xml</code> <I>(OPTIONAL)</I></li>
+        <li>All plugin classes and resources(icons, slq files ...etc.)</li>
+        <li>All Dependent libraries jar files (bundled within the jar file) in the <code>META-INF/lib</code> folder</li>
+    </ul>
+    Thus the provided jar file shoud look like the following:
+   <pre>
+       +---META-INF/
+              +---lib/
+                library1.jar
+                library2.jar
+                ...
+              +---plugins.xml
+              +---artsets.xml <i>(optional)</i>
+              +---locales.xml <i>(optional)</i>
+        +---other-plugin-classes-and-resources
+
+   </pre>
+</p>
+<p>
+    For what concerns <code>Plugin Description File</code> named <code>META-INF/plugins.xml</code>, it is a well formed
+    XML file that looks like the following :
+<pre>
+&lt;?xml version="1.0" encoding="UTF-8"?>
+&lt;plugins>
+    &lt;plugin class="path.to.my.plugin.MyExamplePlugin">
+        &lt;category>myexample-plugin&lt;/category>
+        &lt;title>This is a sample example&lt;/title>
+        &lt;version>0.1.1&lt;/version>
+        &lt;url>www.myexample-plugin.com&lt;/url>
+        &lt;author>nouha&lt;/author>
+        &lt;contributors>sami, matt, olivier/contributors>
+        &lt;description>
+            here is any further information about what my plugin does.
+        &lt;/description>
+    &lt;/plugin>
+&lt;/plugins>
+</pre>
+
+    Usually <code>META-INF/plugins.xml</code> contains a single <code>plugin</code> tag declaration. each
+    <code>plugin</code> tag defines mainly the Plugin class name (required <code>class</code> attribute). It is also recommanded (but not
+    required) to specify all plugin information particularly
+    <code>title</code>,
+    <code>version</code>,
+    <code>category</code>,
+    <code>description</code>,
+    <code>url</code>
+    , <code>author</code>
+    , <code>contributors</code>
+<P>
+    Locales files just enumerate supported locales and look like the following
+    <pre>
+&lt;?xml version="1.0" encoding="UTF-8"?>
+&lt;locales>
+    &lt;locale name="<Font color="red>">de</Font>"/>
+&lt;/locales>
+    </pre>
+    you should then include a file named DBClient<Font color="red>">_de</Font>.properties (<Font color="red>">_de</Font> because whe have chosen to add Dutch support for example)
+    this file must be under org.vpc.dbclient.plugin.system.viewmanager.messageset.
+    for that create under your sources folder the following file
+    <pre>
+        org/vpc/dbclient/plugin/system/viewmanager/messageset/DBClient_de.properties
+    </pre>
+</P>
+
+<P>
+    IconSet files just enumerate supported iconsets and look like the following
+    <pre>
+&lt;?xml version="1.0" encoding="UTF-8"?>
+&lt;iconsets>
+    &lt;iconset group="kde" path="org.vpc.dbclient.iconset.dbclient-iconset-linux-kde16"/>
+    &lt;iconset group="kde" path="org.vpc.dbclient.iconset.dbclient-iconset-linux-kde22"/>
+    &lt;/pre>
+&lt;/iconsets>
+    </pre>
+</P>
+
+<a href="#prg0">back</a>
+
+<h3 id=prg4>Implementation notes</h3>
+<center>
+<img src="cd1.png" alt="Class Diagram 2"/>
+</center>
+All DBClient Plugins Must implement the <code>DBCPlugin</code> Interface. An easier way is to inherit from <code>DBCDefaultPlugin</code>.
+Mainly <code>DBCPlugin</code> defines Hook Methods that will be called by DBClient all over Application Life cycle.
+If you don't create a new class for your Plugin. DBClient will use the default one : DBCDefaultPlugin.
+
+To interact with DBClient it's very important to understand that mainly ALL classes are created using the Factory Desig Pattern. 
+That's to say, the easies way to interact with DBClient is to implement an interface of the DBClient API. 
+The Plugin Manager with does all the rest.
+For example. if you want to create a new Action (implemented as MenuItem of Toolbar Item) you just have to create a Class that inherits from :
+<ul>
+    <li>DBCApplicationAction : if you need an Action in Application (Global) Context</li>
+    <li>DBCSessionAction : if you need an Action in Session Context</li>
+</ul>
+The following summaries SOME of these interfaces/classes you may implement/extend within DBClient
+    <table>
+        <tr>
+            <th>Interface/Class</th>
+            <th>Description</th>
+        </tr>
+        <tr>
+            <td>DBCApplicationAction</td>
+            <td>Application Action for creation Menus and buttons</td>
+        </tr>
+        <tr>
+            <td>DBCApplicationSettingsComponent</td>
+            <td>Application Settings Dialog for configiring your Plugin</td>
+        </tr>
+        <tr>
+            <td>DBCServerManagerHandler</td>
+            <td>Lets you create a new Server Manager for embedded Databases like Derby, Hsql, etc.</td>
+        </tr>
+        <tr>
+            <td>DBCConnectionFactory</td>
+            <td>Lets you add Database Specific support by extending the traditional Connection</td>
+        </tr>
+        <tr>
+            <td>DBCDriverUrlParser</td>
+            <td>Enables the "Edit by Field" button parsing in the Connection chooser</td>
+        </tr>
+        <tr>
+            <td>DBCSessionAction</td>
+            <td>Application Settings Dialogue for configiring your Plugin</td>
+        </tr>
+        <tr>
+            <td>DBCSessionSettingsComponent</td>
+            <td>Application Settings Dialogue for configiring your Plugin</td>
+        </tr>
+    </table>
+<h3 id=prg4_2>Some Important Classes</h3>
+<table>
+    <tr>
+        <th>Class</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td valign="top">DBClient</td>
+        <td valign="top">
+            DBClient Instance, contains mechanisms for managing plugins, drivers and Sessions<BR>
+            DBClient Instance Defines a ComponentManager (<code>getComponentManager</code>) that is used to instantiate
+            all Objects within the application. Component Manager handles a mapping between all contracts
+            (Interfaces) and Implementations.<BR>
+        </td>
+    </tr>
+    <tr>
+        <td valign="top">DBCSession</td>
+        <td valign="top">
+            Session Instance, contains mechanisms for managing the current Session.<BR>
+            Each Session defines a ComponentManager (<code>getComponentManager</code>) that is used to instantiate all Session Objects.
+        </td>
+    </tr>
+    <tr>
+        <td valign="top">Factory</td>
+        <td valign="top">
+            Factory makes it quite simple to change in all over the application interfaces instantiation.<BR>
+            For instance, if you want to change all JTable instantiations with a custom
+            one of your own (let say MyJTable that should of course inherits from JTable), all what you have to do is to call
+                <pre>
+                @DBCAnImpl(type=JTableInterface.class,isDefault=true)
+                public class MyJTable extends JTableImpl extends JTable implements JTableInterface {
+                    public MyJTable() {
+                        ...
+                    }
+                }
+                </pre>
+            Indeed there are two Factories one in the DBClient Class (global mapping) and one in the Session
+            Class (session mapping)
+            Besides, it is recommanded never to use the <code><b>new</b></code> instantiator keyword for DBClient
+            Objects instantiation
+            but you should call
+                <pre>
+                    JTable table =dbclient.getFactory().newInstance(JTableInterface.class);
+                    //or
+                    JTable table =session.getFactory().newInstance(JTableInterface.class);
+                </pre>
+        </td>
+    </tr>
+    <tr>
+        <td valign="top">DBCApplicationAction and DBCSessionAction</td>
+        <td valign="top">
+            DBCApplicationAction is the main (Top Level) Class for creating new Global Actions.<BR>
+            Actions affect Application Menus, Tree menus, Table menus, and Toolbars.<BR>
+            Actions that concerns Sessions should inherits from <code>DBCSessionAction</code> instead of <code>DBApplicationAction</code>.<BR>
+            The following example is the definition of a Session Action that will be automatically added to both the
+            main menu "file" and the the popup menu. The Action creates a new Component for type <code>SQLCommandPane</code>
+            and add it to the Session View <code>getSession().getView().addWindow(...)</code>
+                <pre>
+                public class AddCmdAction extends DBCSessionAction {
+                    public AddCmdAction() {
+                        super("Action.AddCmdAction");
+                        addLocationPath(DBCActionLocation.MENUBAR,"file");
+                        addLocationPath(DBCActionLocation.POPUP,"/");
+                    }
+
+                    //here is the implementation of Action. Do never override actionPerformed(...)
+                    public void actionPerformedImpl(ActionEvent e) throws Throwable {
+                        Factory fact=getSession().getFactory();
+                        DBCSQLCommandPane p=fact.newInstance(DBCSQLCommandPane.class);
+                        getSession().getView().addWindow(p.getComponent(),DBCSessionView.Side.Workspace,false);
+                    }
+                }                
+</pre>
+        </td>
+    </tr>
+</table>
+
+<a href="#prg0">back</a>
+</body>
+</html>

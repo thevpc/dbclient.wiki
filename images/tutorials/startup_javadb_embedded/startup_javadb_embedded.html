@@ -1,0 +1,82 @@
+<html>
+<head>
+    <title>DBClient, yet another Jdbc client tool</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<STYLE type="text/css">
+		<!--
+    PRE              		{margin-left:1em;padding-left:1em;overflow:auto;background:#FAFAD2;border:solid 1px;}
+    LI              		{font: 11px Verdana ; color : #000000; text-decoration: none; align: justify}
+    B               		{font: 11px Verdana; font-weight: bold}
+    A				{font: 11px Verdana; color: #485E9E; text-decoration: none}
+    A:hover			{font: 11px Verdana; color: #485E9E; text-decoration: underline}
+    body            		{font: 11px Verdana; SCROLLBAR-FACE-COLOR: #8EA6D6;SCROLLBAR-HIGHLIGHT-COLOR: #CCD9F1;SCROLLBAR-SHADOW-COLOR: #CCD9F1;SCROLLBAR-ARROW-COLOR: #FFFFFF;SCROLLBAR-TRACK-COLOR: #EFF2FB;SCROLLBAR-DARKSHADOW-COLOR: #FFFFFF;MARGIN-TOP:0; SCROLLBAR-3DLIGHT-COLOR: #FFFFFF;}
+    table			{border-color: #A5B5D6; background-color: #A5B5D6 ; border : 0; cellpadding: O;  cellspacing : 1;}
+    td            		{background-color : #eff2fb; font: 11px Verdana; SCROLLBAR-FACE-COLOR: #8EA6D6;SCROLLBAR-HIGHLIGHT-COLOR: #CCD9F1;SCROLLBAR-SHADOW-COLOR: #CCD9F1;SCROLLBAR-ARROW-COLOR: #FFFFFF;SCROLLBAR-TRACK-COLOR: #EFF2FB;SCROLLBAR-DARKSHADOW-COLOR: #FFFFFF; SCROLLBAR-3DLIGHT-COLOR: #FFFFFF;}
+    th            		{font: 11px Verdana; font-weight: bold; background-color: #AFBBEF; SCROLLBAR-FACE-COLOR: #8EA6D6;SCROLLBAR-HIGHLIGHT-COLOR: #CCD9F1;SCROLLBAR-SHADOW-COLOR: #CCD9F1;SCROLLBAR-3DLIGHT-COLOR: #FFFFFF;SCROLLBAR-ARROW-COLOR: #FFFFFF;SCROLLBAR-TRACK-COLOR: #EFF2FB;SCROLLBAR-DARKSHADOW-COLOR: #FFFFFF;}
+
+		-->
+		</STYLE>
+</HEAD>
+
+<body bgcolor="#FFFFFF" text="#000000">
+    <script src="https://ssl.google-analytics.com/urchin.js" type="text/javascript"></script>
+    <script type="text/javascript">
+    _uacct = "UA-4457783-1";
+    urchinTracker();
+    </script>
+<CENTER>
+    <h1>Using DBClient with Derby (javadb) Step By Step</h1>
+
+    <h1><a href="http://dbclient.java.net"><font size=-1>Yet another Jdbc client tool</Font></a></h1>
+</CENTER>
+
+<H1>Step 1</H1>
+When you open DBClient, Connection Chooser will automatically pop up. Click on the **New** button to add new connection configuration properties. We will create new one for the javadb (Derby) in embedded Mode.
+       <p align="center"><img src="cnx_chooser.png"></p>
+<H1>Step 2</H1>
+<p>In the Connection properties dialog, enter new name for the Connection, In this tutorial we will choose (any-name) for the connection name.</p>
+<p>You can also use a <B>Group</B> Name. In this tutorial we will choose (Tutorial) for the connection group.</p>
+<p>For the Driver, we choose (Derby/Embedded) from the provided Combobox. The checkbox next to the Driver may be used to show ALL Supported Driver eventhought driver files are not installed.</p>
+<p>Then for the url, click on the <b>Edit By Field</b> button (it's the button "..." next to th URL label).</p>
+<UL>
+<li>
+    <B>Name</B> is just a label to be used in DBClient. It does not depend on databse schema for instance.
+</li>
+<li>
+    <B>Group</B> name is used to organize your connection configurations. When you use <I>SwingLabs Library Addons Plugin</I> (it is installed by default) your connections will be grouped in tree according to this parameter.
+    <B>Group</B> name may contain slash (<b>/</b>) character. In that case, it defines Tree Path in your organization.
+</li>
+<li>
+    <B>Driver</B> Combobox proposes all supported (defined in the Driver Manager). 
+    The checkbox next to the Driver may be used to show **ALL** Supported Drivers eventhought driver files are not installed.
+</li>
+<li>
+    <B>Url</B> is the Jdbc URL needed for connection to your database. 
+    you can use different variables in the url. just right click to show a popup that lets you include these variables.
+    For instance you can use the user home folder variable in the following form
+    <pre>jdbc:derby:<b>${user.home}</b>/dbclient-test/db/mydbname;create=true</pre>
+    If a valid extension (Plugin) is installed for your database type you can use the <b>Edit By field</b> functionnality (the "..." button).
+</li>
+</UL>
+<p align="center"><img src="cnx_editor.png"></p>
+<H1>Step 3</H1>
+Here enter the folder for your embedded javadb Database. Use a non existant folder. In the tutorial I used "/home/vpc/Desktop/test/dbclient/db/mydbname". In windows plateform you can use "c:\db\mydbname" for example.
+<p align="center"><img src="cnx_db_editor.png"></p>
+<p align="center"><img src="cnx_db_path.png"></p>
+<p align="center"><img src="cnx_db_editor2.png"></p>
+<H1>Step 4</H1>
+Now you can enter your login and password. Password is encrypted in the configuration files so don't worry about security issues. 
+But if you still prefer not to save it do check the <b>Ask me on connect</b> checkbox next to the password.
+The <b>Auto connect</b> checkbox enables the opening of the main panel on dbclient startup.
+Finally click on the Ok button to validate and return to the Connection chooser.
+<p align="center"><img src="cnx_editor2.png"></p>
+<H1>Step 5</H1>
+Now choose the connection you want to use and then click on the Connect button.
+<p align="center"><img src="cnx_chooser2.png"></p>
+<H1>Step 6</H1>
+Use the Main Panel (SQL Tab) to write SQL and click on the Execute button.
+<p align="center"><img src="main_sql.png"></p>
+On Database Objects <b>Explorer</b> (Left Panel) you can use the contextual menu (right click) to perform standard operations like listing the content of a Table.
+<p align="center"><img src="main_main.png"></p>
+</body>
+</html>

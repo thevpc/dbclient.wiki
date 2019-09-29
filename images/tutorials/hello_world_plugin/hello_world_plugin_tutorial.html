@@ -1,0 +1,119 @@
+<html>
+<HEAD>	
+    <title>DBClient, yet another Jdbc client tool</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<STYLE type="text/css">
+		<!--
+    PRE              		{margin-left:1em;padding-left:1em;overflow:auto;background:#FAFAD2;border:solid 1px;}
+    LI              		{font: 11px Verdana ; color : #000000; text-decoration: none; align: justify}
+    B               		{font: 11px Verdana; font-weight: bold}
+    A				{font: 11px Verdana; color: #485E9E; text-decoration: none}
+    A:hover			{font: 11px Verdana; color: #485E9E; text-decoration: underline}
+    body            		{font: 11px Verdana; SCROLLBAR-FACE-COLOR: #8EA6D6;SCROLLBAR-HIGHLIGHT-COLOR: #CCD9F1;SCROLLBAR-SHADOW-COLOR: #CCD9F1;SCROLLBAR-ARROW-COLOR: #FFFFFF;SCROLLBAR-TRACK-COLOR: #EFF2FB;SCROLLBAR-DARKSHADOW-COLOR: #FFFFFF;MARGIN-TOP:0; SCROLLBAR-3DLIGHT-COLOR: #FFFFFF;}
+    table			{border-color: #A5B5D6; background-color: #A5B5D6 ; border : 0; cellpadding: O;  cellspacing : 1;}
+    td            		{background-color : #eff2fb; font: 11px Verdana; SCROLLBAR-FACE-COLOR: #8EA6D6;SCROLLBAR-HIGHLIGHT-COLOR: #CCD9F1;SCROLLBAR-SHADOW-COLOR: #CCD9F1;SCROLLBAR-ARROW-COLOR: #FFFFFF;SCROLLBAR-TRACK-COLOR: #EFF2FB;SCROLLBAR-DARKSHADOW-COLOR: #FFFFFF; SCROLLBAR-3DLIGHT-COLOR: #FFFFFF;}
+    th            		{font: 11px Verdana; font-weight: bold; background-color: #AFBBEF; SCROLLBAR-FACE-COLOR: #8EA6D6;SCROLLBAR-HIGHLIGHT-COLOR: #CCD9F1;SCROLLBAR-SHADOW-COLOR: #CCD9F1;SCROLLBAR-3DLIGHT-COLOR: #FFFFFF;SCROLLBAR-ARROW-COLOR: #FFFFFF;SCROLLBAR-TRACK-COLOR: #EFF2FB;SCROLLBAR-DARKSHADOW-COLOR: #FFFFFF;}
+
+		-->
+		</STYLE>
+	</HEAD>
+<body>
+    <script src="https://ssl.google-analytics.com/urchin.js" type="text/javascript"></script>
+    <script type="text/javascript">
+    _uacct = "UA-4457783-1";
+    urchinTracker();
+    </script>
+<h1 id=prg0>Tutorial : Hello World Plugin</h1>
+<h2 id=prg1>Introduction</h2>
+
+<p>
+    This example illustrates a very simple Plugin creation for DBClient (v 0.4)
+</p>
+<a href="../../index.html">DBClient Main Menu</a>
+
+<h2 id=prg5>H. e. l. l. o. [SPACE] W. o. r. l. d. [SPACE] P. l. u. g. i. n.</h2>
+<h3>Step 1</h3>
+First create a new Project in your favorite IDE. Here i'm using Netbeans 6.1 IDE 
+<p align="center"><img src="1.png"></p>
+<p align="center"><img src="2.png"></p>
+
+<h3>Step 2</h3>
+Add the following jar files (from $DBCLIENT$/lib) to your project classpath:
+<pre>
+dbclient.jar
+vpc-commons.jar
+vpc-swingext.jar
+vpc-prs.jar
+swing-worker.jar
+</pre>
+It would be even better if you create a global library to attach sources (in $DBCLIENT$/src) to these libraries.
+
+<p align="center"><img src="3.png"></p>
+
+<h3>Step 3</h3>
+Create a folder <b>META-INF</b> under your source folder.
+<p align="center"><img src="4.png"></p>
+Now create a new File named <b>plugin.xml</b> under <b>META-INF</b>.
+<p align="center"><img src="5.png"></p>
+Copy the following into yout <b>plugin.xml</b>.
+<pre>
+&lt;?xml version="1.0" encoding="UTF-8"?>
+&lt;plugin>
+    &lt;category>tool&lt;/category>
+    &lt;title>This is a helloWorld example&lt;/title>
+    &lt;version>1.0&lt;/version>
+    &lt;url>www.myexample-plugin.com&lt;/url>
+    &lt;author>Me&lt;/author>
+    &lt;contributors>None&lt;/contributors>
+    &lt;description>
+        My Plugin.
+    &lt;/description>
+&lt;/plugin>
+</pre>
+As you can see, <b>plugin.xml</b> is a simple description file of your Plugin.
+<p align="center"><img src="6.png"></p>
+<h3>Step 4</h3>
+Now we will create a MenuItem under the tools menu. This Item will simply show a "Hello World" Message.
+For that create a new class named HelloWorldAction under the package test.<BR>
+<pre>
+package test;
+
+import java.awt.event.ActionEvent;
+import javax.swing.JOptionPane;
+import org.vpc.dbclient.api.actionmanager.DBCActionLocation;
+import org.vpc.dbclient.api.actionmanager.DBCApplicationAction;
+
+public class HelloWorldAction extends DBCApplicationAction {
+
+    public HelloWorldAction() {
+        super("HelloWorld");
+        addLocationPath(DBCActionLocation.POPUP, "/");
+        addLocationPath(DBCActionLocation.MENUBAR, "/tools");
+    }
+
+    @Override
+    public void actionPerformedImpl(ActionEvent event) throws Throwable {
+        JOptionPane.showMessageDialog(null, "Hello World");
+    }
+}
+
+</pre>
+<p align="center"><img src="7.png"></p>
+<p align="center"><img src="8.png"></p>
+<h3>Step 5</h3>
+Finally, compile project and generate a jar file named "helloworld.jar". Note that <b>helloworld</b> will be the Unique Identifier of your Plugin. Don't use existing one.
+
+<h3>Step 6</h3>
+You can verify that when putting your new jar file into the $DBCLIENT$/plugins folder
+your plugin is loaded the next time DBClient starts.
+So go to the Tools menu. as you can See, ou have a new Menu Item called Called "HelloWorld".
+To get information about your plugin, goto Plugin Manager.
+<p align="center"><img src="9.png"></p>
+<BR>
+If you encounter any problem, please feal free to mail me at <b>taha.bensalah@gmail.com</b>
+<BR>
+If you have a nice idea of a new Plugin, don't hesitate.
+<BR>
+<a href="#prg0">back</a>
+</body>
+</html>
