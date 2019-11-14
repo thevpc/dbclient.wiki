@@ -1,0 +1,405 @@
+<html>
+<head>
+    <title>DBClient, yet another Jdbc client tool, previous versions log</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<STYLE type="text/css">
+		<!--
+    PRE              		{margin-left:1em;padding-left:1em;overflow:auto;background:#FAFAD2;border:solid 1px;}
+    LI              		{font: 11px Verdana ; color : #000000; text-decoration: none; align: justify}
+    B               		{font: 11px Verdana; font-weight: bold}
+    A				{font: 11px Verdana; color: #485E9E; text-decoration: none}
+    A:hover			{font: 11px Verdana; color: #485E9E; text-decoration: underline}
+    body            		{font: 11px Verdana; SCROLLBAR-FACE-COLOR: #8EA6D6;SCROLLBAR-HIGHLIGHT-COLOR: #CCD9F1;SCROLLBAR-SHADOW-COLOR: #CCD9F1;SCROLLBAR-ARROW-COLOR: #FFFFFF;SCROLLBAR-TRACK-COLOR: #EFF2FB;SCROLLBAR-DARKSHADOW-COLOR: #FFFFFF;MARGIN-TOP:0; SCROLLBAR-3DLIGHT-COLOR: #FFFFFF;}
+    table			{border-color: #A5B5D6; background-color: #A5B5D6 ; border : 0; cellpadding: O;  cellspacing : 1;}
+    td            		{background-color : #eff2fb; font: 11px Verdana; SCROLLBAR-FACE-COLOR: #8EA6D6;SCROLLBAR-HIGHLIGHT-COLOR: #CCD9F1;SCROLLBAR-SHADOW-COLOR: #CCD9F1;SCROLLBAR-ARROW-COLOR: #FFFFFF;SCROLLBAR-TRACK-COLOR: #EFF2FB;SCROLLBAR-DARKSHADOW-COLOR: #FFFFFF; SCROLLBAR-3DLIGHT-COLOR: #FFFFFF;}
+    th            		{font: 11px Verdana; font-weight: bold; background-color: #AFBBEF; SCROLLBAR-FACE-COLOR: #8EA6D6;SCROLLBAR-HIGHLIGHT-COLOR: #CCD9F1;SCROLLBAR-SHADOW-COLOR: #CCD9F1;SCROLLBAR-3DLIGHT-COLOR: #FFFFFF;SCROLLBAR-ARROW-COLOR: #FFFFFF;SCROLLBAR-TRACK-COLOR: #EFF2FB;SCROLLBAR-DARKSHADOW-COLOR: #FFFFFF;}
+
+		-->
+		</STYLE>
+</HEAD>
+
+<body bgcolor="#FFFFFF" text="#000000">
+    <script src="https://ssl.google-analytics.com/urchin.js" type="text/javascript"></script>
+    <script type="text/javascript">
+    _uacct = "UA-4457783-1";
+    urchinTracker();
+    </script>
+    <h1>DBClient</h1>
+
+    <h1><a href="http://dbclient.java.net"><font size=-1>Yet another Jdbc client tool</font></a></h1>
+
+<H2>Previous Versions</H2>
+
+<H4>version 0.4</H4>
+<a href="release/0.4/dbclient_features.html">DBClient 0.4 comparaison to other concurrent products</a>
+<b>DBClient version 0.4.5 (2009-04-10) </b>
+<ul>
+    <li>some refactoring:
+        <ul>
+            <li>
+                Introduced new SQL Keywords GRANT/REVOKE
+            </li>
+            <li>
+                Introduced new Oracle Types : Package, Cluster, Job, Queue
+            </li>
+        </ul>
+    </li>
+    <li>User Experience:
+        <ul>
+            <li>
+                Added Caret Position Label in SQL editors
+            </li>
+            <li>
+                Better SQL Error Message. Incorrect SQL is highlighted
+            </li>
+            <li>
+                Added Actions List Catalogs,List Schemas,List Table Types
+            </li>
+            <li>
+                Added Enable/Disable/Uninstall Selected popup contextual menu in plugins list
+            </li>
+            <li>
+                Added support for personalized repository list (for plugins downloading).
+                A file named $ROOT$/plugins/repositories contains plain urls of the repositories (in the needed order).
+                Comments are supported : comment line must start with # or % or --
+            </li>
+        </ul>
+    </li>
+    <li>bug fixes :
+        <ul>
+            <li>
+                SQL Parser bug in parsing Grant statements:
+            </li>
+            <li>
+                Neormf Support (Java DAO)
+            </li>
+            <li>
+                Window freezes when changing locale, now fixed
+            </li>
+            <li>
+                fixed DBCSQLCommandFilterNone private constructor
+            </li>
+        </ul>
+    </li>
+</ul>
+
+<b>DBClient version 0.4.3,0.4.4 (2009-02-16)</b>
+<ul>
+    <li>some refactoring:
+        <ul>
+            <li>
+                Introduced new Factory Item DBCObjectFinder
+            </li>
+        </ul>
+    </li>
+    <li>bug fixes :
+        <ul>
+            <li>
+                PostgreSQL issue in loading View and Index DDL
+            </li>
+            <li>
+                issue viewing db functions
+            </li>
+            <li>
+                Neormf Support (Java DAO)
+            </li>
+        </ul>
+    </li>
+</ul>
+
+<b>DBClient version 0.4.2</b>
+<ul>
+    <li>new features :
+        <ul>
+            <li>
+                jslsql : settings for managing sql scripts
+            </li>
+            <li>
+                recordeditor : using MDI (DesktopPane) for editors
+            </li>
+            <li>
+                cfgsupport-derby : adding dependecy to dbclient-system and moving Abstract Classes from API to
+                dbclient-system
+            </li>
+        </ul>
+    </li>
+    <li>bug fixes :
+        <ul>
+            <li>
+                Disable Splash Screen option
+            </li>
+            <li>
+                replace unlocked windows
+            </li>
+            <li>
+                corrupted jar library in dbcsupport-hsql
+            </li>
+        </ul>
+    </li>
+</ul>
+<b>DBClient version 0.4.1</b>
+<ul>
+    <li>api :
+        <ul>
+            <li>
+                DBbject API introuduced and all impls moved to dbclient-system
+            </li>
+            <li>
+                SQL formatting impl moved to dbclient-system
+            </li>
+        </ul>
+    </li>
+    <li>bug fixes :
+        <ul>
+            <li>
+                Ask for password
+            </li>
+            <li>
+                Navigation in Sybase
+            </li>
+            <li>
+                Navigation ODBC
+            </li>
+            <li>
+                Setup bug (Windows Plateform) fixed
+            </li>
+        </ul>
+    </li>
+</ul>
+<b>DBClient version 0.4 final (2008-08-04)</b>
+<ul>
+    <li>api :
+        <ul>
+            <li>
+                added parameter Properties in DBCConnection methods (to enable native sql generation)
+            </li>
+            <li>
+                changed factory for Sessions
+            </li>
+            <li>
+                added SQLFileChooser
+            </li>
+            <li>
+                added SQLCommandFilter
+            </li>
+        </ul>
+    </li>
+
+    <li>swinglabs :
+        <ul>
+            <li>
+                upgrade to swingx version 0.9.5
+            </li>
+            <li>
+                swinglabs.jar replaced with swingx.jar (smaller, only needed)
+            </li>
+        </ul>
+    </li>
+
+    <li>infonode :
+        <ul>
+            <li>
+                upgrade to infonode version 1.5.0
+            </li>
+        </ul>
+    </li>
+
+    <li>system :
+        <ul>
+            <li>
+                corrected bug (id=8, Unable to connect to Sybase)
+            </li>
+            <li>
+                corrected bug in saving date formats
+            </li>
+            <li>
+                corrected bug in ui (some icons are not displayed in the second session)
+            </li>
+            <li>
+                corrected Cancel/Discard support in ErrorDialog
+            </li>
+            <li>
+                corrected icon size for SQLCommand
+            </li>
+            <li>
+                better handling for dropping dependant tables
+            </li>
+            <li>
+                better Error Handling in Scripts
+            </li>
+            <li>
+                added drag and drop support (Explorer to SQL command)
+            </li>
+        </ul>
+    </li>
+
+    <li>jstsql :
+        <ul>
+            <li>
+                removed dependency of 'system'
+            </li>
+        </ul>
+    </li>
+
+    <li>install :
+        <ul>
+            <li>
+                added install support (java installer)
+            </li>
+        </ul>
+    </li>
+
+    <li>i18n :
+        <ul>
+            <li>
+                updated fr
+            </li>
+        </ul>
+    </li>
+</ul>
+<b>DBClient version 0.4 beta 1</b>
+<ul>
+    <li>Added Tutorial for Derby usage (javadb)</li>
+    <li>Smaller DBClient jar file (without plugins)</li>
+    <li>Added Xml config file support</li>
+    <li>Added Server Manager (Saved Config)</li>
+    <li>Derby Driver now is separated from Derby plugin, one can use any derby driver version</li>
+    <li>Added Plugin Derby Library Server (Removed from Derby Support)</li>
+    <li>Added Plugin HSql Library Server (Removed from HSql Support)</li>
+    <li>Added Plugin presentation-plaf-metal</li>
+    <li>Factory configuration is customizable by user</li>
+    <li>Developer modifications
+        <ul>
+            <li>Added 2 Developer tutorials</li>
+            <li>Plugin Architecture
+                <ul>
+                    <li>Added Reverse Dependency</li>
+                    <li>Added Plugin.isValid that computes if the plugin may be loaded/used</li>
+                    <li>Plugin Annotations added</li>
+                    <li>Plugin Manager is simplified. It searchs into jar files directly to find out automatically
+                        plugins, actions etc
+                    </li>
+                    <li>Merged Plugin categories, for now All plugins may add message support without having to create a
+                        separate messageset plugin
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </li>
+    <li>Some (many) bug fixes</li>
+</ul>
+
+<H4>version 0.3</H4>
+<OL>
+    <LI>Plugin Architecture (About 10 plugins, 5 messageset packs for I18N and 4 iconset packs already available)</LI>
+    <LI>Plugin Manager</LI>
+    <LI>Driver Manager, better drivers handling</LI>
+    <LI>Global Settings</LI>
+    <LI>Session Settings</LI>
+    <LI>More Customizations (Colors, Fonts, etc...)</LI>
+    <LI>Explorer Tree Enhancements</LI>
+    <LI>Auto connect session support</LI>
+    <LI>Derby Database support (via specific plugin)</LI>
+    <LI>PostgreSQL Database support  (via specific plugin)</LI>
+    <LI>MSSQLServer Database Support  (via specific plugin)</LI>
+    <LI>Oracle Database Support  (via specific plugin)</LI>
+    <LI>Neormf (New Entreprise Object Relational Mapping Framework) Support  (via specific plugin)</LI>
+    <LI>Native support for DDL (Data Definition Langage) for Tables, Views, Procedures and Indexes</LI>
+</OL>
+<hr>
+<H4>version 0.2</H4>
+<OL>
+    <LI>Lots of UI Enhancements</LI>
+    <LI>Performance Enhancements in SQL Editor</LI>
+    <LI>Multiple Icon Set Support (default, java ui, tango)</LI>
+    <LI>Same Contextual Menu in both JTree Explorer and Result Table</LI>
+    <LI>Advanced Search Support</LI>
+    <LI>Customizable RecordEditor</LI>
+    <LI>Property Sheets</LI>
+    <LI>Customizable SQL Templates</LI>
+    <LI>Support for Embedded Java Technology (a la JSP)</LI>
+    <LI>Better MSSQL Support : Views and Procedure DDL viewing</LI>
+    <LI>New Version checking</LI>
+    <LI>Derby Support</LI>
+    <LI>Derby based configuration</LI>
+</OL>
+<center>
+    <Table border=0>
+        <TR>
+            <TD>
+                <Table border=0><TR><TD><a href="snapshots/2/sshot1.png"><p align="center"><img
+                        src="snapshots/2/sshot1-thumb.png" width="200" height="200"></p></a></TD></TR><TR><TD><p
+                        align="center">Main Window</p></TD></TR></Table>
+            </TD>
+            <TD>
+                <Table border=0><TR><TD><a href="snapshots/2/sshot2.png"><p align="center"><img
+                        src="snapshots/2/sshot2-thumb.png" width="200" height="200"></p></a></TD></TR><TR><TD><p
+                        align="center">SQL Autocomplete</p></TD></TR></Table>
+            </TD>
+            <TD>
+                <Table border=0><TR><TD><a href="snapshots/2/sshot3.png"><p align="center"><img
+                        src="snapshots/2/sshot3-thumb.png" width="200" height="200"></p></a></TD></TR><TR><TD><p
+                        align="center">Record Editor</p></TD></TR></Table>
+            </TD>
+            <TD>
+                <Table border=0><TR><TD><a href="snapshots/2/sshot4.png"><p align="center"><img
+                        src="snapshots/2/sshot4-thumb.png" width="200" height="200"></p></a></TD></TR><TR><TD><p
+                        align="center">Connection Dialog</p></TD></TR></Table>
+            </TD>
+        </TR>
+    </Table>
+</center>
+<hr>
+<H4>version 0.1.1</H4>
+<OL>
+    <LI>Better handling for column types (bug fixed for timstamp on Oracle)</LI>
+    <LI>Better handling for autocomplete (timout bug fixed on Oracle) : added three types for autocomplete
+        <OL>
+            <LI>CTRL+SPACE : default autocomplete : look in default schema</LI>
+            <LI>CTRL+SHIFT+SPACE : chaed autocomplete : look in cahced items</LI>
+            <LI>CTRL+SHIFT+AL+SPACE : full autocomplete : look in all tree items</LI>
+        </OL>
+        <LI>User Date/Time format</LI>
+        <LI>User Null format</LI>
+        <LI>User Primary key format</LI>
+        <LI>Rows count</LI>
+        <LI>Rows Limitation</LI>
+        <LI>Handling for Connection properties (transaction isolation, holdability, readonly and auto commit)</LI>
+        <LI>User filters for viewed Tree objects</LI>
+
+</OL>
+<center>
+    <Table border=0>
+        <TR>
+            <TD>
+                <Table border=0><TR><TD><a href="snapshots/1/sshot1.png"><p align="center"><img
+                        src="snapshots/1/sshot1-thumb.png" width="200" height="200"></p></a></TD></TR><TR><TD><p
+                        align="center">Main Window</p></TD></TR></Table>
+            </TD>
+            <TD>
+                <Table border=0><TR><TD><a href="snapshots/1/sshot2.png"><p align="center"><img
+                        src="snapshots/1/sshot2-thumb.png" width="200" height="200"></p></a></TD></TR><TR><TD><p
+                        align="center">SQL Autocomplete</p></TD></TR></Table>
+            </TD>
+            <TD>
+                <Table border=0><TR><TD><a href="snapshots/1/sshot3.png"><p align="center"><img
+                        src="snapshots/1/sshot3-thumb.png" width="200" height="200"></p></a></TD></TR><TR><TD><p
+                        align="center">Record Editor</p></TD></TR></Table>
+            </TD>
+            <TD>
+                <Table border=0><TR><TD><a href="snapshots/1/sshot4.png"><p align="center"><img
+                        src="snapshots/1/sshot4-thumb.png" width="200" height="200"></p></a></TD></TR><TR><TD><p
+                        align="center">Connection Dialog</p></TD></TR></Table>
+            </TD>
+        </TR>
+    </Table>
+</center>
+<hr>
+
+<H4>version 0.1.0</H4>
+<OL>
+    <LI>First version</LI>
+</OL>
+<hr>
+</body>
+</html>

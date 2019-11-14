@@ -1,0 +1,480 @@
+<html>
+<head>
+    <title>DBClient, yet another Jdbc client tool</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+    <STYLE type="text/css">
+        <!--
+        PRE {
+            margin-left: 1em;
+            padding-left: 1em;
+            overflow: auto;
+            background: #FAFAD2;
+            border: solid 1px;
+        }
+
+        LI {
+            font: 11px Verdana;
+            color: #000000;
+            text-decoration: none;
+            align: justify
+        }
+
+        B {
+            font: 11px Verdana;
+            font-weight: bold
+        }
+
+        A {
+            font: 11px Verdana;
+            color: #485E9E;
+            text-decoration: none
+        }
+
+        A:hover {
+            font: 11px Verdana;
+            color: #485E9E;
+            text-decoration: underline
+        }
+
+        body {
+            font: 11px Verdana;
+            SCROLLBAR-FACE-COLOR: #8EA6D6;
+            SCROLLBAR-HIGHLIGHT-COLOR: #CCD9F1;
+            SCROLLBAR-SHADOW-COLOR: #CCD9F1;
+            SCROLLBAR-ARROW-COLOR: #FFFFFF;
+            SCROLLBAR-TRACK-COLOR: #EFF2FB;
+            SCROLLBAR-DARKSHADOW-COLOR: #FFFFFF;
+            MARGIN-TOP: 0;
+            SCROLLBAR-3DLIGHT-COLOR: #FFFFFF;
+        }
+
+        table {
+            border-color: #A5B5D6;
+            background-color: #A5B5D6;
+            border: 0;
+            cellpadding: O;
+            cellspacing: 1;
+        }
+
+        td {
+            background-color: #eff2fb;
+            font: 11px Verdana;
+            SCROLLBAR-FACE-COLOR: #8EA6D6;
+            SCROLLBAR-HIGHLIGHT-COLOR: #CCD9F1;
+            SCROLLBAR-SHADOW-COLOR: #CCD9F1;
+            SCROLLBAR-ARROW-COLOR: #FFFFFF;
+            SCROLLBAR-TRACK-COLOR: #EFF2FB;
+            SCROLLBAR-DARKSHADOW-COLOR: #FFFFFF;
+            SCROLLBAR-3DLIGHT-COLOR: #FFFFFF;
+        }
+
+        th {
+            font: 11px Verdana;
+            font-weight: bold;
+            background-color: #AFBBEF;
+            SCROLLBAR-FACE-COLOR: #8EA6D6;
+            SCROLLBAR-HIGHLIGHT-COLOR: #CCD9F1;
+            SCROLLBAR-SHADOW-COLOR: #CCD9F1;
+            SCROLLBAR-3DLIGHT-COLOR: #FFFFFF;
+            SCROLLBAR-ARROW-COLOR: #FFFFFF;
+            SCROLLBAR-TRACK-COLOR: #EFF2FB;
+            SCROLLBAR-DARKSHADOW-COLOR: #FFFFFF;
+        }
+
+        -->
+    </STYLE>
+</HEAD>
+
+<body bgcolor="#FFFFFF" text="#000000">
+<script src="https://ssl.google-analytics.com/urchin.js" type="text/javascript"></script>
+<script type="text/javascript">
+    _uacct = "UA-4457783-1";
+    urchinTracker();
+</script>
+<CENTER>
+    <h1>DBClient</h1>
+
+    <h1><a href="http://dbclient.java.net"><font size=-1>Yet another Jdbc client tool</font></a></h1>
+</CENTER>
+
+<p> <B>DBClient</B> is a new <I>Open Source</I> Tool for connecting to jdbc compliant relational
+    databases.<BR>
+    <B>DBClient</B> is designed to be developer and adminsitrator friendly<BR>
+    DBClient is massively based on Plugin architecture.Specific extensions take care of each RDBMS implementation<br>
+    Available plugins are <a href="plugins-repository/0.5/list.html#download">here</a>.<BR>
+    You can see some tutorials <a href="#tutorials">here</a>.<br>
+</p>
+
+<H2></H2>
+<a href="http://java.net/projects/dbclient/downloads">Download DBClient now</a>
+
+<H2>News</H2>
+<ul>
+    <li><a href="http://java.net/projects/dbclient/downloads/directory/Release/0.5">2011-06-05 : Version 0.5.5</a></li>
+    <li>2011-05-16 : Version 0.5.4</li>
+    <li>2011-05-01 : Version 0.5.3</li>
+    <li>2011-04-15 : Version 0.5.2</li>
+    <li>2009-08-20 : Version 0.5.0</li>
+    <li><a href="release/0.5/dbclient_features.html">2009-08-20 : DBClient 0.5 detailed features Matrix and comparison to other products</a></li>
+    <li>2009-04-10 : Version 0.4.5</li>
+    <li>2009-02-16 : Version 0.4.4 released (bug fixing release)</li>
+    <li>2009-01-21 : Version 0.4.3 released (bug fixing release)</li>
+    <li>2009-01-11 : Version 0.4.2 released</li>
+    <li>2008-12-28 : Version 0.4.1 released</li>
+    <li>2008-08-04 : Version 0.4 final released</li>
+    <li><a href="#cfc">2008-08-04 : Call for contribution</a></li>
+    <li><a href="#tutorials">2008-06-24 : Added Tutorial for Oracle Database</a></li>
+    <li><a href="release/0.4/dbclient_features.html">2008-06-22 : DBClient 0.4 detailed features Matrix and comparison to other products</a></li>
+    <li>2008-06-14 : Version 0.4 beta 1 released</li>
+    <li><a href="#tutorials">2008-06-04 : Added 3 Tutorials</a></li>
+</ul>
+
+<H2>DBClient Screenshots (GUI Front end)</H2>
+<center>
+    <Table>
+        <TR>
+            <th>Main Window</th>
+            <th>SQL Autocomplete</th>
+            <th>Record Editor</th>
+            <th>Connection Dialog</th>
+        </TR>
+
+        <TR>
+            <TD>
+                <a href="snapshots/3/sshot1.png"><p align="center"><img src="snapshots/3/sshot1-thumb.png" width="200"
+                                                                        height="200"></p></a>
+            </TD>
+            <TD>
+                <a href="snapshots/3/sshot2.png"><p align="center"><img src="snapshots/3/sshot2-thumb.png" width="200"
+                                                                        height="200"></p></a>
+            </TD>
+            <TD>
+                <a href="snapshots/3/sshot3.png"><p align="center"><img src="snapshots/3/sshot3-thumb.png" width="200"
+                                                                        height="200"></p></a>
+            </TD>
+            <TD>
+                <a href="snapshots/3/sshot4.png"><p align="center"><img src="snapshots/3/sshot4-thumb.png" width="200"
+                                                                        height="200"></p></a>
+            </TD>
+        </TR>
+    </Table>
+</center>
+
+<H2>DBClient Main Features</H2>
+<UL>
+    <LI>Developer oriented product</LI>
+    <LI>Plugin Architecture</LI>
+    <LI>Database Objects Tree Explorer</LI>
+    <LI>Multiple SQL Command windows</LI>
+    <LI>Multiple Result Tables</LI>
+    <LI>SQL Syntax coloring</LI>
+    <LI>Autocomplete SQL words</LI>
+    <LI>Script handling</LI>
+    <LI>Debugging tools (for scripts)</LI>
+    <LI>Embedded Java Code Support (a la JSP)</LI>
+    <LI>SQL generation</LI>
+    <LI>SQL formatting</LI>
+    <LI>Code Generation Tools (Java, J2EE, C#.Net using Neormf Framework)</LI>
+    <LI>User Friendly Front end</LI>
+    <LI>I18N including English, Arabic, French, Dutch and German</LI>
+    <LI>... And any other useful feature you'll suggest ;)</LI>
+</UL>
+You can find detailed features Matrix in the following <a href="release/0.5/dbclient_features.html">comparaison to other concurrent
+    products</a>
+
+<H2>DBClient Keymap</H2>
+
+<Table width='80%'>
+    <TR>
+        <TD>CTRL+ENTER</TD>
+        <TD>Execute Script</TD>
+    </TR>
+    <TR>
+        <TD>CTRL+J</TD>
+        <TD>Execute Script</TD>
+    </TR>
+    <TR>
+        <TD>CTRL+SPACE</TD>
+        <TD>Default autocomplete</TD>
+    </TR>
+    <TR>
+        <TD>CTRL+SLASH</TD>
+        <TD>Comment line</TD>
+    </TR>
+    <TR>
+        <TD>CTRL+L</TD>
+        <TD>Select line</TD>
+    </TR>
+    <TR>
+        <TD>CTRL+W</TD>
+        <TD>Select word</TD>
+    </TR>
+    <TR>
+        <TD>CTRL+Y</TD>
+        <TD>Delete line</TD>
+    </TR>
+    <TR>
+        <TD>CTRL+D</TD>
+        <TD>Duplicate line/selection</TD>
+    </TR>
+    <TR>
+        <TD>CTRL+Z</TD>
+        <TD>Undo</TD>
+    </TR>
+    <TR>
+        <TD>CTRL+SHIFT+Z</TD>
+        <TD>Redo</TD>
+    </TR>
+</Table>
+
+
+<H2>Installing and Running DBClient</H2>
+
+<P>
+    <a href="http://java.sun.com">Java Runtime Environment(JRE) 1.6</a> is required for running this tool.
+</P>
+
+To run DBClient (and it's java installer) you must have a valid SUN JRE1.6.
+When using the installer, just follow the setup dialogs.
+For zip archive installation simply unzip the downloaded file into un empty folder and then run the script file
+<code><i>bin/run.bat</i></code> (on Windows) or <code><i>bin/run.sh</i></code> (on Linux/Unix). If jar files are already
+associated with java, you can simply double click on the <code><i>run.jar</i></code> file.<BR>
+To connect to any RDBMS you should provide JDBC Driver by copying it into the <code><i>jdbcdrivers</i></code> folder.
+Note that you can point your jdbc drivers repository to a different location or specify for each Driver a specific
+Location in the DriverManager Tool.
+
+<H2>DBClient Credits</H2>
+<UL>
+    <LI>Main Developer : Taha BEN SALAH ( taha.bensalah@gmail.com )</LI>
+</UL>
+
+
+<H2 id="tutorials">Tutorials</H2>
+
+<H3>How to Use DBClient</H3>
+<ol>
+    <li>
+        <a href="tutorials/startup_javadb_embedded/startup_javadb_embedded.html">Using DBClient with Derby (javadb) Step
+            By Step</a>.
+    </li>
+    <li>
+        <a href="tutorials/startup_oracle/startup_oracle.html">Using DBClient with Oracle Step By Step</a>.
+    </li>
+</ol>
+<H3>How to Contribute in developping DBClient Plugins</H3>
+<ol>
+    <li>
+        <a href="tutorials/plugins_howto/plugins_howto.html">DBClient Plugins Architecture Overview</a>.
+    </li>
+    <li>
+        <a href="tutorials/hello_world_plugin/hello_world_plugin_tutorial.html">Hello World Plugin Step By Step</a>.
+    </li>
+</ol>
+
+<H2>DBClient Changes log</H2>
+<b>DBClient version 0.5.x </b>
+<ul>
+    <li>new features:
+        <ul>
+            <li>Enhanced SQLEditor
+                <ul>
+                    <li>
+                        Line Numbering in SQL Editor
+                    </li>
+                    <li>
+                        BreakPoint, Debugger step Icons in the Line Numbering Margin
+                    </li>
+                    <li>
+                        Restored feature : debugger (step by step SQL Batch executing)
+                    </li>
+                    <li>
+                        Added Support for Break points
+                    </li>
+                    <li>
+                        Added in SQL Editor Status Bar : Error count / Success Count Labels
+                    </li>
+                    <li>
+                        SQL auto complete will ne more raise a popup if a single option was found
+                    </li>
+                    <li>
+                        SQL auto complete will raise when caret on keyword
+                    </li>
+                    <li>
+                        SQL auto complete will raise when caret on keyword
+                    </li>
+                    <li>
+                        Call (procedures) and values statements are supported
+                    </li>
+                    <li>
+                        added "select statement" in the contextual menu (shortcut CTRL-T)
+                    </li>
+                </ul>
+            </li>
+            <li>Enhanced Result Table
+                <ul>
+                    <li>
+                        Added Refresh Action
+                    </li>
+                    <li>
+                        Added AutoRefresh (Timer enabled) Action
+                    </li>
+                    <li>
+                        Added Popup Menu Export Action
+                    </li>
+                </ul>
+            </li>
+            <li>
+                Derby Plugin
+                <ul>
+                    <li>
+                        Added special Action to "Check conststency"
+                    </li>
+                    <li>
+                        Added special Action to "Compress tables"
+                    </li>
+                    <li>
+                        Added special Action to "Backup Database"
+                    </li>
+                    <li>
+                        Added special Action for "Flush IO cachechanges"
+                    </li>
+                    <li>
+                        support for "Values" statements
+                    </li>
+                </ul>
+            </li>
+            <li>
+                Added Execution Plan support
+                <ul>
+                    <li>
+                        Added in API
+                    </li>
+                    <li>
+                        Added default implementation in Derby
+                    </li>
+                </ul>
+            </li>
+            <li>
+                New plugins
+                <ul>
+                    <li>
+                        Added Import/Export plugin. Export to csv, fixed length and xml is supported.
+                    </li>
+                    <li>
+                        dbdriver-mysql : Default MySQL JDBC Drivers
+                    </li>
+                    <li>
+                        dbdriver-postgresql : Default PostgreSQL JDBC Drivers
+                    </li>
+                </ul>
+            </li>
+            <li>
+                Library updates: 
+                <ul>
+                    <li>
+                        PostgreSQL jdbc 8.4
+                    </li>
+                    <li>
+                        InfoNode 1.6.1
+                    </li>
+                    <li>
+                        dbdriver-postgresql 1.8.5 : Default PostgreSQL JDBC Drivers
+                    </li>
+                    <li>
+                        dbdriver-hsql,library-hsql-server : 1.9-rc5 Default PostgreSQL JDBC Drivers
+                    </li>
+                    <li>
+                        dbdriver-derby,library-derby-server  : 10.5.1.1.4 Default PostgreSQL JDBC Drivers
+                    </li>
+                </ul>
+            </li>
+            <li>
+                Default Icon has become a fallthgrough icon set : when iconset does not provide a convinient icon,
+                the default one will be used unless the iconset says no (iconpath='')
+            </li>
+
+        </ul>
+    </li>
+    <li>bug fixing:
+        <ul>
+            <li>
+                Error SQL Selection fixed
+            </li>
+            <li>
+                Bug when not using storesLowerCaseIdentifiers family metadata flags in finder fixed
+            </li>
+            <li>
+                Bug in AutoComplete (not always showing) fixed
+            </li>
+            <li>
+                Bug in parsing quoted identifiers fixed
+            </li>
+            <li>
+                Bug in saving session settings fixed
+            </li>
+            <li>
+                Bug in loading/saving onOpen and onClose Scripts fixed
+            </li>
+            <li>
+                Bug preventing connexions from closing properly fixed
+            </li>
+            <li>
+                fixed PluginInfo private constructor (needed for reflection). bug that makes it impossible to get updates
+            </li>
+        </ul>
+    </li>
+    <li>some refactoring:
+        <ul>
+            <li>
+                Introduced messageSet and iconSet in DBCAnPlugin to enable simple localisation
+            </li>
+            <li>
+                Generalized (Result) Table Actions, for now on, to create a Table Action just create a class that
+                inherits from DBCResultTableAction
+            </li>
+            <li>
+                Generalized (DBCSQLQueryTool) Actions, for now on, to create a SQLEditor Tool just create a class that
+                inherits from DBCSQLQueryTool
+            </li>
+            <li>
+                Added DBCAutoCompleteComponent.init(DBCSession)
+            </li>
+            <li>
+                Removed DBCSessionView.getObjectPopupTitle(DBObject);
+            </li>
+            <li>
+                DBCDefaultConnection moved from api to system-plugin
+            </li>
+            <li>
+                system-plugin added as dependency to dbsupport-* plugins
+            </li>
+            <li>
+                added addWordTokenResolver/removeWordTokenResolver/getWordTokenResolvers to SQLParser
+            </li>
+
+            <li>
+                Some icons changed (default iconset)
+            </li>
+        </ul>
+    </li>
+</ul>
+
+
+<b>Full Changes of DBClient log could be found <a href="previous_versions.html">here</a>.</b>
+
+<H2 id=cfc>DBClient Call For contribution</H2>
+
+<P>
+    DBClient is now sufficently mature to benifit from larger number of contributors.
+    Please help me make this tiny tool better and better.
+    Contribution are needed for
+<ul>
+    <li>support for handled rdbms (test and implementation of other native functionnalities)</li>
+    <li>support for non yet supported rdbms (sybase...)</li>
+    <li>localization (i18n) in german, dutch : i have no partcular competance to update messages</li>
+    <li>localization (i18n) in other languages</li>
+    <li>localization (i18n) in french, arabic: i have no patience (!??!) to update messages</li>
+    <li>test, test and test</li>
+</ul>
+</body>
+</html>
